@@ -1,0 +1,74 @@
+/* Underwriting page only */
+.hero{padding:60px 0 18px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(38px,5vw,62px);font-weight:800}
+.hero h1 .em{color:var(--signal)}
+.hero p.lede{font-size:19px;color:var(--muted);max-width:48ch;margin:22px 0 30px}
+.btn-primary{background:var(--signal);color:#fff}
+.btn-primary:hover{background:var(--signal-deep);text-decoration:none}
+.quote-card{background:var(--ink);color:#fff;border-radius:20px;padding:32px;box-shadow:0 20px 50px rgba(12,36,54,.28);position:relative;overflow:hidden}
+.quote-card::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 90% -10%,rgba(208,74,34,.45),transparent 60%);pointer-events:none}
+.quote-card .big{font-family:"Archivo";font-weight:800;font-size:48px;line-height:1;position:relative;z-index:1}
+.quote-card .sub{position:relative;z-index:1;color:#C3D2E0;margin-top:12px;font-size:15.5px}
+.quote-card .src{position:relative;z-index:1;font-family:"Space Mono";font-size:11.5px;letter-spacing:.08em;color:#8FA8BF;margin-top:18px;text-transform:uppercase}
+
+section{padding:56px 0}
+.sec-head{margin-bottom:30px}
+
+/* "not a commercial" compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 22px;box-shadow:var(--shadow)}
+.col h3{font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.tagy{font-family:"Space Mono";font-size:11px;font-weight:700;letter-spacing:.1em;padding:4px 9px;border-radius:6px}
+.can .tagy{background:#E4F1EC;color:var(--teal-deep)}
+.cant .tagy{background:#FBEAE3;color:var(--signal-deep)}
+.col ul{list-style:none;margin:0;padding:0}
+.col li{padding:9px 0 9px 30px;position:relative;font-size:15.5px;border-top:1px solid var(--line)}
+.col li:first-child{border-top:none}
+.can li::before{content:"✓";position:absolute;left:2px;color:var(--teal-deep);font-weight:700}
+.cant li::before{content:"✕";position:absolute;left:2px;color:var(--signal);font-weight:700}
+
+/* benefits */
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.bcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.bcard .ic{font-size:24px;margin-bottom:12px}
+.bcard h3{font-size:18px;font-weight:700;margin-bottom:6px}
+.bcard p{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* rate cards */
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rate{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 24px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.rate .bar{position:absolute;left:0;top:0;bottom:0;width:5px}
+.rate .k{font-family:"Space Mono";font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.rate h3{font-size:21px;font-weight:700;margin:6px 0 4px}
+.rate .when{font-size:14.5px;color:var(--muted);margin:0 0 18px}
+.rate .price{margin-top:auto;display:flex;align-items:baseline;gap:8px}
+.rate .price .amt{font-family:"Archivo";font-weight:800;font-size:38px;color:var(--ink)}
+.rate .price .per{font-family:"Space Mono";font-size:13px;color:var(--muted)}
+.ratenote{margin-top:18px;display:flex;gap:22px;flex-wrap:wrap;font-family:"Space Mono";font-size:12.5px;color:var(--muted)}
+.ratenote b{color:var(--ink)}
+.effective{font-family:"Space Mono";font-size:12px;color:var(--muted);margin-top:10px}
+
+/* how it works dark band */
+.how{background:var(--ink);color:#fff;border-radius:22px;padding:48px}
+.how h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:14px}
+.how p{color:#C3D2E0;font-size:16px;max-width:70ch;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.step .n{font-family:"Space Mono";font-size:13px;color:var(--signal);font-weight:700;letter-spacing:.1em}
+.step h3{font-size:17px;font-weight:700;color:#fff;margin:8px 0 6px}
+.step p{font-size:14px;color:#9FB6CC;margin:0}
+
+/* contact CTA */
+.cta{background:linear-gradient(135deg,var(--signal),var(--signal-deep));color:#fff;border-radius:22px;padding:48px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center}
+.cta h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:10px}
+.cta p{margin:0;font-size:16px;opacity:.95}
+.cta .box{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:22px}
+.cta .box .lbl{font-family:"Space Mono";font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.cta .box .val{font-weight:700;font-size:17px;margin:2px 0 14px}
+.cta .btn-w{background:#fff;color:var(--ink);font-weight:700;padding:12px 24px;border-radius:999px;display:inline-block}
+.cta .btn-w:hover{text-decoration:none;background:#f0f0f0}
+
+@media (max-width:960px){
+  .hero-grid,.compare,.cta{grid-template-columns:1fr}
+  .benefits,.rates,.steps{grid-template-columns:1fr}
+}

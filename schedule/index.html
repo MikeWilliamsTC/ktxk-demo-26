@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ktxk-theme")||"light"}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Program Guide &amp; Schedule — KTXK 91.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=202607020708">
+<link rel="stylesheet" href="/css/schedule.css?v=202607020708">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="KTXK 91.5 home">
+      <span class="call">KTXK&nbsp;91.5</span>
+      <span class="tag">Think Radio for Texarkana</span>
+    </a>
+    <div class="miniplayer">
+      <button class="playbtn" id="miniPlay" aria-label="Play live stream">▶</button>
+      <span class="live"><span class="dot"></span>LIVE</span>
+      <span class="meta" id="miniMeta">On air now…</span>
+    </div>
+    <nav class="main" aria-label="Primary">
+      <a href="/">Home</a>
+      <a class="active" href="/schedule" aria-current="page">Program Guide &amp; Schedule</a>
+      <a href="/shows">Shows</a>
+      <a href="/about">About KTXK</a>
+      <a href="/underwriting">Underwriting</a>
+      <a class="donate" href="https://www.paypal.com/donate/?hosted_button_id=V3D8WMQV5WVDJ">Donate ♥</a>
+      <button class="themetoggle" id="themeToggle" aria-label="Toggle light or dark theme">☾ Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">On the air, seven days a week</p>
+      <h1>Program Guide &amp; Schedule</h1>
+      <p class="lede">91.5 FM · Central Time. The schedule shifts from time to time — this page always has the current week.</p>
+      <div class="legend">
+        <span><i style="background:var(--g-classical)"></i>Classical</span>
+        <span><i style="background:var(--g-jazz)"></i>Jazz &amp; Standards</span>
+        <span><i style="background:var(--g-news)"></i>News &amp; Talk</span>
+        <span><i style="background:var(--g-lifestyle)"></i>Lifestyle</span>
+        <span><i style="background:var(--g-oldtime)"></i>Old Time Radio</span>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="daytabs">
+        <button data-day="0">Sunday</button>
+        <button data-day="1">Monday</button>
+        <button data-day="2">Tuesday</button>
+        <button data-day="3">Wednesday</button>
+        <button data-day="4">Thursday</button>
+        <button data-day="5">Friday</button>
+        <button data-day="6">Saturday</button>
+      </div>
+
+      <div class="today">
+        <div class="day-panel" data-day="0"><div class="day">SUNDAY<span>91.5 FM · Central Time</span></div><div id="day-0"></div></div>
+        <div class="day-panel" data-day="1"><div class="day">MONDAY<span>91.5 FM · Central Time</span></div><div id="day-1"></div></div>
+        <div class="day-panel" data-day="2"><div class="day">TUESDAY<span>91.5 FM · Central Time</span></div><div id="day-2"></div></div>
+        <div class="day-panel" data-day="3"><div class="day">WEDNESDAY<span>91.5 FM · Central Time</span></div><div id="day-3"></div></div>
+        <div class="day-panel" data-day="4"><div class="day">THURSDAY<span>91.5 FM · Central Time</span></div><div id="day-4"></div></div>
+        <div class="day-panel" data-day="5"><div class="day">FRIDAY<span>91.5 FM · Central Time</span></div><div id="day-5"></div></div>
+        <div class="day-panel" data-day="6"><div class="day">SATURDAY<span>91.5 FM · Central Time</span></div><div id="day-6"></div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="call">KTXK 91.5</div>
+        <p style="color:#9FB6CC;font-size:14.5px;margin:10px 0 0;max-width:34ch">KTXK Public Radio · 2500 North Robison Road, Texarkana, TX 75599 · (903) 823-3269</p>
+      </div>
+      <div><h4>Listen</h4><a href="/schedule">Program Guide</a><a href="/shows">Shows</a><a href="https://tunein.com/radio/KTXK-915-s35818/">TuneIn Stream</a></div>
+      <div><h4>Support</h4><a href="https://www.paypal.com/donate/?hosted_button_id=V3D8WMQV5WVDJ">Donate</a><a href="/underwriting">Underwriting</a><a href="#">Pledge Drive</a></div>
+      <div><h4>Station</h4><a href="/about">About KTXK</a><a href="/about#staff">Management &amp; Staff</a><a href="https://publicfiles.fcc.gov/fm-profile/KTXK">FCC Public File</a><a href="/about#public-file">Financial Reports</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 KTXK Public Radio · Texarkana College</span>
+      <span>A National Public Radio &amp; APM affiliate</span>
+    </div>
+  </div>
+</footer>
+
+<audio id="stream" preload="none" crossorigin="anonymous">
+  <source src="https://ktxkweb.texarkanacollege.edu:8443/;?type=.mp3" type="audio/mpeg">
+</audio>
+
+<script src="/js/schedule-data.js?v=202607020708"></script>
+<script src="/js/site.js?v=202607020708"></script>
+</body>
+</html>

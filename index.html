@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ktxk-theme")||"light"}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KTXK 91.5 — Think Radio for Texarkana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=202607020708">
+<link rel="stylesheet" href="/css/home.css?v=202607020708">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===== HEADER ===== -->
+<header class="site">
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="KTXK 91.5 home">
+      <span class="call">KTXK&nbsp;91.5</span>
+      <span class="tag">Think Radio for Texarkana</span>
+    </a>
+
+    <div class="miniplayer">
+      <button class="playbtn" id="miniPlay" aria-label="Play live stream">▶</button>
+      <span class="live"><span class="dot"></span>LIVE</span>
+      <span class="meta" id="miniMeta">On air now…</span>
+    </div>
+
+    <nav class="main" aria-label="Primary">
+      <a class="active" href="/" aria-current="page">Home</a>
+      <a href="/schedule">Program Guide &amp; Schedule</a>
+      <a href="/shows">Shows</a>
+      <a href="/about">About KTXK</a>
+      <a href="/underwriting">Underwriting</a>
+      <a class="donate" href="https://www.paypal.com/donate/?hosted_button_id=V3D8WMQV5WVDJ">Donate ♥</a>
+      <button class="themetoggle" id="themeToggle" aria-label="Toggle light or dark theme">☾ Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">91.5 FM · Texarkana · 100,000 watts</p>
+        <h1>Public radio you won't<br>hear <span class="em">anywhere else</span><br>in the area.</h1>
+        <p class="lede">Classical mornings, jazz afternoons, the news that matters, and the old-time radio you grew up on — broadcast across Northeast Texas, Southwest Arkansas, and Southeast Oklahoma.</p>
+        <div class="ctas">
+          <button class="btn btn-primary" id="heroPlay">▶ &nbsp;Listen Live</button>
+          <a class="btn btn-ghost" href="#schedule">See today's schedule</a>
+        </div>
+      </div>
+
+      <!-- SIGNATURE: live tuner card -->
+      <aside class="tuner" aria-label="On air now">
+        <div class="row">
+          <span class="onair"><span class="dot"></span>On Air Now</span>
+          <span class="freq">91.5 MHz FM</span>
+        </div>
+        <div class="now-title" id="nowTitle" aria-live="polite">—</div>
+        <div class="now-time mono" id="nowTime">—</div>
+
+        <div class="dial" aria-hidden="true">
+          <div class="ticks"></div>
+          <span class="label l1 mono">88.1</span>
+          <div class="needle"></div>
+          <span class="label l2 mono">91.5</span>
+          <span class="label l3 mono">107.9</span>
+        </div>
+
+        <div class="next">
+          <span class="k">Up Next</span>
+          <span class="v" id="nextTitle">—</span>
+        </div>
+
+        <button class="listen" id="tunerPlay">▶ &nbsp;Tune in to the live stream</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== WAYS TO LISTEN ===== -->
+  <div class="listen-band">
+    <div class="wrap">
+      <div class="lcell">
+        <div class="ic">📻</div>
+        <h3>91.5 FM</h3>
+        <p>Across the three-state Texarkana region</p>
+      </div>
+      <div class="lcell">
+        <div class="ic">🌐</div>
+        <h3>Stream online</h3>
+        <p><a href="#" id="bandPlay">Play the live stream</a></p>
+      </div>
+      <div class="lcell">
+        <div class="ic">🎧</div>
+        <h3>Podcast apps</h3>
+        <p><a href="#">Apple, Spotify &amp; more</a></p>
+      </div>
+      <div class="lcell">
+        <div class="ic">🔊</div>
+        <h3>Smart speaker</h3>
+        <p>"Play KTXK on TuneIn"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== WHAT YOU'LL HEAR ===== -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Programming</p>
+          <h2>What you'll hear on KTXK</h2>
+          <p>A full week of music, news, and storytelling — sorted the way you actually listen.</p>
+        </div>
+        <a class="seelink" href="/shows">All shows →</a>
+      </div>
+      <div class="genres">
+        <a class="gcard" href="/shows#classical"><span class="bar" style="background:var(--g-classical)"></span><h3>Classical</h3><p>Sunday Baroque, Performance Today, Beethoven Network &amp; the great orchestras.</p><span class="arr">Browse →</span></a>
+        <a class="gcard" href="/shows#jazz"><span class="bar" style="background:var(--g-jazz)"></span><h3>Jazz &amp; Standards</h3><p>Adventures in Jazz, Big Band Bash, American Standards by the Sea.</p><span class="arr">Browse →</span></a>
+        <a class="gcard" href="/shows#news"><span class="bar" style="background:var(--g-news)"></span><h3>News &amp; Talk</h3><p>Morning Edition, All Things Considered, 1A, Texas Standard, On Point.</p><span class="arr">Browse →</span></a>
+        <a class="gcard" href="/shows#lifestyle"><span class="bar" style="background:var(--g-lifestyle)"></span><h3>Lifestyle</h3><p>The Splendid Table, Milk Street, A Way With Words, Wait Wait.</p><span class="arr">Browse →</span></a>
+        <a class="gcard" href="/shows#lifestyle"><span class="bar" style="background:var(--g-oldtime)"></span><h3>Old Time Radio</h3><p>Old Time Radio Theatre &amp; Imagination Theatre — the classics, nightly.</p><span class="arr">Browse →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TODAY ON KTXK ===== -->
+  <section id="schedule" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">On the air today</p>
+          <h2>Today on KTXK</h2>
+          <p>A look at what's coming up. The schedule shifts now and then — the full guide always has the latest.</p>
+        </div>
+        <a class="seelink" href="/schedule">Full program guide →</a>
+      </div>
+      <div class="today">
+        <div class="day"><span id="todayName">TODAY</span><span>91.5 FM · Central Time</span></div>
+        <div id="todayList"><!-- filled by JS --></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUPPORT ===== -->
+  <section style="padding-top:0">
+    <div class="wrap support">
+      <div class="scard donate-c">
+        <h3>Keep KTXK on the air</h3>
+        <p>We're non-commercial and listener-supported. Your tax-deductible gift keeps the music, news, and storytelling coming.</p>
+        <a class="btn-w" href="https://www.paypal.com/donate/?hosted_button_id=V3D8WMQV5WVDJ">Donate to KTXK</a>
+      </div>
+      <div class="scard under-c">
+        <h3>Underwrite a program</h3>
+        <p>Reach a loyal, engaged local audience while supporting public radio. No contracts — just goodwill that works.</p>
+        <a class="btn-w" href="/underwriting">Become an underwriter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT TEASER ===== -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="about">
+        <div>
+          <p class="eyebrow" style="color:#7FC9F5">About KTXK</p>
+          <h2>Community radio, licensed to Texarkana College.</h2>
+          <p>For decades, KTXK has been the region's home for programs you simply won't find anywhere else on the dial — supported by listeners, businesses, and the College that gives us our license to broadcast.</p>
+          <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" href="/about">Learn more about us</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n">100k</div><div class="l">watts of power</div></div>
+          <div class="stat"><div class="n">3</div><div class="l">states served</div></div>
+          <div class="stat"><div class="n">30+</div><div class="l">programs weekly</div></div>
+          <div class="stat"><div class="n">24/7</div><div class="l">on the air</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="call">KTXK 91.5</div>
+        <p style="color:#9FB6CC;font-size:14.5px;margin:10px 0 0;max-width:34ch">KTXK Public Radio · 2500 North Robison Road, Texarkana, TX 75599 · (903) 823-3269</p>
+      </div>
+      <div>
+        <h4>Listen</h4>
+        <a href="/schedule">Program Guide</a>
+        <a href="/shows">Shows</a>
+        <a href="https://tunein.com/radio/KTXK-915-s35818/">TuneIn Stream</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="https://www.paypal.com/donate/?hosted_button_id=V3D8WMQV5WVDJ">Donate</a>
+        <a href="/underwriting">Underwriting</a>
+        <a href="#">Pledge Drive</a>
+      </div>
+      <div>
+        <h4>Station</h4>
+        <a href="/about">About KTXK</a>
+        <a href="/about#staff">Management &amp; Staff</a>
+        <a href="https://publicfiles.fcc.gov/fm-profile/KTXK">FCC Public File</a>
+        <a href="/about#public-file">Financial Reports</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 KTXK Public Radio · Texarkana College</span>
+      <span>A National Public Radio &amp; APM affiliate</span>
+    </div>
+  </div>
+</footer>
+
+<audio id="stream" preload="none" crossorigin="anonymous">
+  <source src="https://ktxkweb.texarkanacollege.edu:8443/;?type=.mp3" type="audio/mpeg">
+</audio>
+
+<script src="/js/schedule-data.js?v=202607020708"></script>
+<script src="/js/site.js?v=202607020708"></script>
+</body>
+</html>

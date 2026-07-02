@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ktxk-theme")||"light"}catch(e){}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shows — KTXK 91.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=202607020708">
+<link rel="stylesheet" href="/css/shows.css?v=202607020708">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="topbar">
+    <a class="brand" href="/" aria-label="KTXK 91.5 home">
+      <span class="call">KTXK&nbsp;91.5</span>
+      <span class="tag">Think Radio for Texarkana</span>
+    </a>
+    <div class="miniplayer">
+      <button class="playbtn" id="miniPlay" aria-label="Play live stream">▶</button>
+      <span class="live"><span class="dot"></span>LIVE</span>
+      <span class="meta" id="miniMeta">On air now…</span>
+    </div>
+    <nav class="main" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/schedule">Program Guide &amp; Schedule</a>
+      <a class="active" href="/shows" aria-current="page">Shows</a>
+      <a href="/about">About KTXK</a>
+      <a href="/underwriting">Underwriting</a>
+      <a class="donate" href="https://www.paypal.com/donate/?hosted_button_id=V3D8WMQV5WVDJ">Donate ♥</a>
+      <button class="themetoggle" id="themeToggle" aria-label="Toggle light or dark theme">☾ Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div id="gridView">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Programming</p>
+        <h1>Shows on KTXK 91.5</h1>
+        <p class="lede">Music, news, and storytelling from across public radio — plus the local and old-time programs you won't find anywhere else on the dial. Filter by genre or search for a favorite.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <div class="wrap">
+        <div class="toolbar">
+          <div class="filters">
+            <button data-genre="all" class="active">All <span class="count"></span></button>
+            <button data-genre="classical">Classical <span class="count"></span></button>
+            <button data-genre="jazz">Jazz <span class="count"></span></button>
+            <button data-genre="lifestyle">Lifestyle &amp; Entertainment <span class="count"></span></button>
+            <button data-genre="news">News <span class="count"></span></button>
+          </div>
+          <input id="showsearch" type="search" placeholder="Search shows…" aria-label="Search shows">
+        </div>
+        <div class="showgrid" id="showgrid"><!-- filled by JS --></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="detailView" hidden style="padding-top:48px">
+    <div class="wrap" id="detailWrap"><!-- filled by JS --></div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="call">KTXK 91.5</div>
+        <p style="color:#9FB6CC;font-size:14.5px;margin:10px 0 0;max-width:34ch">KTXK Public Radio · 2500 North Robison Road, Texarkana, TX 75599 · (903) 823-3269</p>
+      </div>
+      <div><h4>Listen</h4><a href="/schedule">Program Guide</a><a href="/shows">Shows</a><a href="https://tunein.com/radio/KTXK-915-s35818/">TuneIn Stream</a></div>
+      <div><h4>Support</h4><a href="https://www.paypal.com/donate/?hosted_button_id=V3D8WMQV5WVDJ">Donate</a><a href="/underwriting">Underwriting</a><a href="#">Pledge Drive</a></div>
+      <div><h4>Station</h4><a href="/about">About KTXK</a><a href="/about#staff">Management &amp; Staff</a><a href="https://publicfiles.fcc.gov/fm-profile/KTXK">FCC Public File</a><a href="/about#public-file">Financial Reports</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 KTXK Public Radio · Texarkana College</span>
+      <span>A National Public Radio &amp; APM affiliate</span>
+    </div>
+  </div>
+</footer>
+
+<audio id="stream" preload="none" crossorigin="anonymous">
+  <source src="https://ktxkweb.texarkanacollege.edu:8443/;?type=.mp3" type="audio/mpeg">
+</audio>
+
+<script src="/js/schedule-data.js?v=202607020708"></script>
+<script src="/js/site.js?v=202607020708"></script>
+</body>
+</html>
