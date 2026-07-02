@@ -357,14 +357,14 @@ function airTimesHTML(show){
       }
     }
   }
-  if(!times.length) return "<p class='no-times'>Check the <a href='/schedule'>program guide</a> for air times.</p>";
+  if(!times.length) return "<p class='no-times'>Check the <a href='/ktxk-demo-26/schedule'>program guide</a> for air times.</p>";
   const byDay={};
   times.forEach(t=>{ (byDay[t.day]=byDay[t.day]||[]).push(`${fmt(t.start)}–${fmt(t.end)}`); });
   return Object.keys(byDay).map(d=>`<div class="airtime"><b>${DAYS[d]}s</b>, ${byDay[d].join(" · ")}</div>`).join("");
 }
 function cardHTML(s){
   return `<a class="showcard" data-genre="${s.genre}" href="#show/${s.slug}">
-    <img class="art" src="/images/shows/${s.img}" alt="${s.title} show art" loading="lazy">
+    <img class="art" src="/ktxk-demo-26/images/shows/${s.img}" alt="${s.title} show art" loading="lazy">
     <div class="meta">
       <span class="genre"><i style="background:var(--g-${s.genre})"></i>${GENRE_LABEL[s.genre]}</span>
       <h3>${s.title}</h3>
@@ -396,7 +396,7 @@ function showDetail(slug){
     <h1>${s.title}</h1>
     <div class="detail-grid">
       <div>
-        <img class="detail-art" src="/images/shows/${s.img}" alt="${s.title} show art">
+        <img class="detail-art" src="/ktxk-demo-26/images/shows/${s.img}" alt="${s.title} show art">
         ${(s.links||[]).length?`<div class="detail-links">${s.links.map((l,i)=>
           `<a class="dbtn${i?' ghost':''}" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}
       </div>
@@ -406,7 +406,7 @@ function showDetail(slug){
           <div>
             <div class="lbl mono">Hear it on air</div>
             ${airTimesHTML(s)}
-            <div class="guide-note">on 91.5 FM · <a href="/schedule">Full program guide</a></div>
+            <div class="guide-note">on 91.5 FM · <a href="/ktxk-demo-26/schedule">Full program guide</a></div>
           </div>
           <button class="btn btn-listen" id="detailPlay">▶ &nbsp;Listen Live</button>
         </div>
@@ -469,11 +469,11 @@ async function pjaxLoad(url, push){
 
   document.title=doc.title;
 
-  // swap page-specific stylesheets (everything under /css/ except style.css);
-  // ignore ?v= cache-busting suffixes when matching
+  // swap page-specific stylesheets (everything under css/ except style.css);
+  // ignore ?v= suffixes and any hosting base path (e.g. GitHub Pages subpath)
   const isPageCss=l=>{
     const h=(l.getAttribute("href")||"").split("?")[0];
-    return h.startsWith("/css/") && !h.endsWith("style.css");
+    return h.includes("/css/") && !h.endsWith("style.css");
   };
   const oldLinks=[...document.querySelectorAll("link[rel=stylesheet]")].filter(isPageCss);
   const newLinks=[...doc.querySelectorAll("link[rel=stylesheet]")].filter(isPageCss).map(l=>{
