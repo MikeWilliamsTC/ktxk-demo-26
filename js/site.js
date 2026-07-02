@@ -225,10 +225,10 @@ const SHOWS = [
    initial document survives pjax navigation, so playback continues
    while browsing the site.
 ----------------------------------------------------------------*/
-/* The station currently streams Ogg Vorbis, which Safari (macOS/iOS)
-   cannot play. For those browsers, Play opens the TuneIn stream page
-   instead of failing silently. If the station switches the encoder to
-   MP3, update the <source> type and this check goes dormant. */
+/* The station streams MP3, which plays everywhere — but if the encoder
+   is ever pointed at a codec a visitor's browser can't play (e.g. Ogg,
+   which Safari rejects), Play opens the TuneIn stream page instead of
+   failing silently. Keep this in sync with the <source type> above. */
 const TUNEIN_URL="https://tunein.com/radio/KTXK-915-s35818/";
 function browserCanPlayStream(){
   const a=document.getElementById("stream");
