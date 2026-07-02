@@ -225,17 +225,30 @@ const SHOWS = [
    initial document survives pjax navigation, so playback continues
    while browsing the site.
 ----------------------------------------------------------------*/
+/* The station currently streams Ogg Vorbis, which Safari (macOS/iOS)
+   cannot play. For those browsers, Play opens the TuneIn stream page
+   instead of failing silently. If the station switches the encoder to
+   MP3, update the <source> type and this check goes dormant. */
+const TUNEIN_URL="https://tunein.com/radio/KTXK-915-s35818/";
+function browserCanPlayStream(){
+  const a=document.getElementById("stream");
+  const srcEl=a&&a.querySelector("source");
+  if(!a||!srcEl) return true;
+  return a.canPlayType(srcEl.getAttribute("type")||"")!=="";
+}
 const player = {
   playing:false,
   el(){ return document.getElementById("stream"); },
   toggle(){
     const a=this.el(); if(!a) return;
-    if(this.playing){ a.pause(); this.playing=false; }
-    else { a.play().catch(()=>{}); this.playing=true; }
+    if(this.playing){ a.pause(); this.playing=false; syncPlayButtons(); return; }
+    if(!browserCanPlayStream()){ window.open(TUNEIN_URL,"_blank","noopener"); return; }
+    a.play().catch(()=>{}); this.playing=true;
     syncPlayButtons();
   },
   play(){
     const a=this.el(); if(!a) return;
+    if(!browserCanPlayStream()){ window.open(TUNEIN_URL,"_blank","noopener"); return; }
     a.play().catch(()=>{}); this.playing=true;
     syncPlayButtons();
   }
