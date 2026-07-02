@@ -29,7 +29,22 @@ Upload everything except `_import/` to any static host, served from the
 structure gives clean URLs on GitHub Pages, Netlify, S3, nginx, Apache, etc.
 If the site must live under a subpath (e.g. `example.edu/ktxk/`), the
 root-absolute `/css/...`, `/js/...`, `/images/...` references and page links
-would need that prefix added.
+need that prefix added — see the demo deploy below for how that's handled.
+
+### GitHub Pages demo
+
+The public demo at https://mikewilliamstc.github.io/ktxk-demo-26/ lives in
+a separate repo (`C:\bin\ktxk-demo-26`) and is served under the
+`/ktxk-demo-26/` subpath. **Never edit that repo by hand.** To update it:
+
+```
+powershell -ExecutionPolicy Bypass -File deploy-demo.ps1
+cd C:\bin\ktxk-demo-26
+git add -A ; git commit -m "Deploy" ; git push
+```
+
+`deploy-demo.ps1` copies the site files over (excluding `_import/`) and
+rewrites all root-absolute URLs with the `/ktxk-demo-26` base path.
 
 ## After changing CSS or JS: bump the cache-buster
 

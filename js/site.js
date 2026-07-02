@@ -261,6 +261,50 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------------------------------------------------------------
+   Stream status. The Icecast server sends CORS headers, so we can
+   probe the stream URL directly: a quick GET (aborted as soon as
+   headers arrive) tells us whether the stream is really up. The
+   LIVE badge flips to OFFLINE when it isn't. The audio element's
+   own error event catches mid-playback failures.
+----------------------------------------------------------------*/
+let streamUp=true;
+function setStreamUp(up){
+  streamUp=up;
+  document.querySelectorAll(".live").forEach(b=>{
+    b.classList.toggle("offline",!up);
+    b.innerHTML='<span class="dot"></span>'+(up?"LIVE":"OFFLINE");
+  });
+}
+async function checkStream(){
+  if(player.playing){ setStreamUp(true); return; } // audibly up — skip the probe
+  const a=player.el();
+  const srcEl=a&&a.querySelector("source");
+  if(!srcEl) return;
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),8000);
+  try{
+    const res=await fetch(srcEl.src,{cache:"no-store",signal:ctrl.signal});
+    setStreamUp(res.ok);
+  }catch(e){
+    setStreamUp(false);
+  }finally{
+    clearTimeout(timer);
+    ctrl.abort(); // stop downloading the stream body
+  }
+}
+(function(){
+  const a=document.getElementById("stream");
+  if(!a) return;
+  a.addEventListener("error",()=>{
+    if(player.playing){ player.playing=false; syncPlayButtons(); }
+    setStreamUp(false);
+  });
+  a.addEventListener("playing",()=>setStreamUp(true));
+})();
+checkStream();
+setInterval(checkStream,60000);
+
+/* ---------------------------------------------------------------
    Light/dark theme. The current theme is set on <html data-theme>
    by a small inline script in each page's <head> (avoids a flash),
    and persisted in localStorage.
